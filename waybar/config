@@ -1,0 +1,51 @@
+{
+  "layer": "bottom",
+  "position": "top",
+  "height": 40,
+  "spacing": 5,
+  
+  "modules-right": [
+    "group/cpuram",
+    "custom/vpn"
+  ],
+
+  "custom/openbracket": {
+        "format": "[",
+        "tooltip": false
+    },
+    "custom/closebracket": {
+        "format": "]",
+        "tooltip": false
+    },    
+    "custom/split": {
+      "format": "|",
+      "tooltip": false
+    },
+
+  "group/cpuram": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/openbracket",
+            "cpu",
+            "custom/split",
+            "memory",
+            "custom/closebracket",
+        ]
+    },
+    "cpu": {
+        "format": "CPU:{usage}%",
+        "tooltip": false,
+        "interval": 2
+    },
+    "memory":{
+        "format": "RAM:{}%",
+        "tooltip": false,
+        "interval": 2
+    },
+
+    "custom/vpn": {
+      "exec": "~/.dotfiles/waybar/scripts/network/vpn_status.sh",
+      "interval": 5,
+      "format": "{}"
+    }
+}
